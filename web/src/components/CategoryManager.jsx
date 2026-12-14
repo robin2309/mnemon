@@ -14,7 +14,7 @@ export default function CategoryManager({ categories, items, onDelete }) {
   }
 
   async function handleDelete(category) {
-    if (!window.confirm(`Supprimer la catégorie « ${category.label} » ?`)) return;
+    if (!window.confirm(`Supprimer la catégorie «\u00a0${category.label}\u00a0»\u202f?`)) return;
     setBusyKey(category.key);
     setError(null);
     try {
@@ -32,7 +32,7 @@ export default function CategoryManager({ categories, items, onDelete }) {
         Une catégorie ne peut être supprimée que si aucune idée n’y est rangée.
       </p>
       {categories.length === 0 ? (
-        <p className="empty">Aucune catégorie.</p>
+        <p className="empty">Aucune catégorie</p>
       ) : (
         <ul className="category-list">
           {categories.map((c) => {
@@ -50,8 +50,8 @@ export default function CategoryManager({ categories, items, onDelete }) {
                   type="button"
                   className="btn btn-ghost btn-small btn-danger"
                   disabled={used || busyKey !== null}
-                  title={used ? 'Utilisée : retirez-la d’abord de ses idées' : undefined}
-                  aria-label={`Supprimer la catégorie « ${c.label} »`}
+                  title={used ? 'Utilisée\u00a0: retirez-la d’abord de ses idées' : undefined}
+                  aria-label={`Supprimer la catégorie «\u00a0${c.label}\u00a0»`}
                   onClick={() => handleDelete(c)}
                 >
                   Supprimer

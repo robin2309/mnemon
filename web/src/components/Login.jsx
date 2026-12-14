@@ -18,7 +18,7 @@ export default function Login() {
       if (authError) {
         setError(
           authError.status === 400 || authError.code === 'invalid_credentials'
-            ? 'Email ou mot de passe incorrect.'
+            ? 'E-mail ou mot de passe incorrect.'
             : authError.status === 429
               ? 'Trop de tentatives, réessayez dans quelques minutes.'
               : authError.message,
@@ -44,7 +44,7 @@ export default function Login() {
         </p>
       )}
       <form onSubmit={submit}>
-        <label htmlFor={`${ids}-email`}>Email</label>
+        <label htmlFor={`${ids}-email`}>E-mail</label>
         <input
           id={`${ids}-email`}
           type="email"

@@ -108,7 +108,7 @@ export default function App() {
       upsert(optimistic);
       // Ticking moves the idea into the folded "terminés" list: say so, and offer to undo.
       if (optimistic.done) {
-        notify(`Idée terminée : « ${item.title} »`, {
+        notify(`Idée terminée\u00a0: «\u00a0${item.title}\u00a0»`, {
           label: 'Annuler',
           onClick: () => toggleDone(optimistic),
         });
@@ -117,7 +117,7 @@ export default function App() {
         upsert(await api.setDone(item.id, optimistic.done));
       } catch (err) {
         upsert(item); // rollback
-        notify(`Impossible de mettre à jour « ${item.title} » : ${err.message}`);
+        notify(`Impossible de mettre à jour «\u00a0${item.title}\u00a0»\u00a0: ${err.message}`);
       }
     },
     [upsert, notify],
@@ -126,13 +126,13 @@ export default function App() {
   /** Resolves to true once deleted, false if the user cancelled. */
   const deleteItem = useCallback(
     async (item) => {
-      if (!window.confirm(`Supprimer « ${item.title} » ?`)) return false;
+      if (!window.confirm(`Supprimer «\u00a0${item.title}\u00a0»\u202f?`)) return false;
       setItems((prev) => prev.filter((i) => i.id !== item.id));
       try {
         await api.remove(item.id);
       } catch (err) {
         upsert(item); // rollback
-        notify(`Impossible de supprimer « ${item.title} » : ${err.message}`);
+        notify(`Impossible de supprimer «\u00a0${item.title}\u00a0»\u00a0: ${err.message}`);
       }
       return true;
     },
@@ -141,7 +141,7 @@ export default function App() {
 
   const signOut = useCallback(async () => {
     const { error } = await supabase.auth.signOut();
-    if (error) notify(`Déconnexion impossible : ${error.message}`);
+    if (error) notify(`Déconnexion impossible\u00a0: ${error.message}`);
   }, [notify]);
 
   // --- Derived view -----------------------------------------------------------
@@ -178,7 +178,7 @@ export default function App() {
         {status === 'error' && (
           <div className="load-error" role="alert">
             <p>
-              {offline ? 'Hors ligne : impossible de charger les idées.' : 'Impossible de charger les idées.'}
+              {offline ? 'Hors ligne\u00a0: impossible de charger les idées.' : 'Impossible de charger les idées.'}
               {!offline && loadError && <span className="load-error-detail">{loadError}</span>}
             </p>
             <button type="button" className="btn" onClick={load}>
@@ -210,7 +210,7 @@ export default function App() {
                 onAddCategory={addCategory}
                 onDone={(draft) => {
                   setAdding(false);
-                  notify(`Idée ajoutée : « ${draft.title} »`);
+                  notify(`Idée ajoutée\u00a0: «\u00a0${draft.title}\u00a0»`);
                 }}
               />
             </Modal>

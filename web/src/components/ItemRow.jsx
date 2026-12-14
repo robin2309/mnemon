@@ -19,7 +19,7 @@ export default function ItemRow({ item, section, categories, onToggle, onEditSta
             type="checkbox"
             checked={item.done}
             onChange={() => onToggle(item)}
-            aria-label={item.done ? `Marquer « ${item.title} » comme non fait` : `Marquer « ${item.title} » comme fait`}
+            aria-label={item.done ? `Marquer «\u00a0${item.title}\u00a0» comme non faite` : `Marquer «\u00a0${item.title}\u00a0» comme faite`}
           />
         </label>
         <div className="item-main">
@@ -39,7 +39,7 @@ export default function ItemRow({ item, section, categories, onToggle, onEditSta
                 </time>
               )}
               {others.length > 0 && (
-                <span className="tags" aria-label={`Aussi dans : ${others.map((c) => c.label).join(', ')}`}>
+                <span className="tags" aria-label={`Aussi dans\u00a0: ${others.map((c) => c.label).join(', ')}`}>
                   {others.map((c) => (
                     <span key={c.key} className="tag">
                       {c.label}
@@ -54,7 +54,7 @@ export default function ItemRow({ item, section, categories, onToggle, onEditSta
           type="button"
           className="btn btn-ghost btn-icon"
           aria-haspopup="dialog"
-          aria-label={`Modifier « ${item.title} »`}
+          aria-label={`Modifier «\u00a0${item.title}\u00a0»`}
           title="Modifier"
           onClick={() => onEditStart(item)}
         >

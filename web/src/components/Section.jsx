@@ -40,9 +40,13 @@ export default function Section({ category, categories, items, onToggle, onEditS
                 aria-expanded={showDone}
                 onClick={() => setShowDone((v) => !v)}
               >
-                {showDone
-                  ? 'Masquer les terminés'
-                  : `Afficher les ${done.length} terminé${done.length > 1 ? 's' : ''}`}
+                {done.length === 1
+                  ? showDone
+                    ? 'Masquer l’idée terminée'
+                    : 'Afficher l’idée terminée'
+                  : showDone
+                    ? 'Masquer les idées terminées'
+                    : `Afficher les ${done.length}\u00a0idées terminées`}
               </button>
               {showDone && <ul className="items items-done">{done.map(row)}</ul>}
             </>
