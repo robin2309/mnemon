@@ -41,10 +41,12 @@ Application web personnelle pour noter des idées de choses à **faire**, **inve
 - Case à cocher sur chaque item. Changement immédiat (UI optimiste).
 
 **F4 — Modifier un item**
-- Bouton « Modifier » : édition en place du titre, du lien et des catégories (mêmes puces que l'ajout, « + Nouvelle » compris). Enregistrer / Annuler (Échap).
+- Bouton crayon « Modifier » sur chaque item (cible tactile ≥ 44 px). Il ouvre une modale « Modifier l'idée », comme pour l'ajout : titre, lien (optionnel) et catégories (mêmes puces que l'ajout, « + Nouvelle » compris), avec les mêmes règles de validation.
+- Boutons Enregistrer, Annuler et Supprimer (voir F5). La modale se ferme aussi avec ✕, Échap ou un clic à côté, sans enregistrer. Le formulaire repart des valeurs de l'item à chaque ouverture.
+- À la fermeture, le focus revient sur le bouton « Modifier » de l'item.
 
 **F5 — Supprimer un item**
-- Bouton « Supprimer » avec confirmation.
+- Bouton « Supprimer » dans la modale de modification, avec confirmation. Après suppression, la modale se ferme.
 
 **F5 bis — Gérer les catégories**
 - Bouton « Gérer les catégories » en bas de la liste. Il ouvre une modale qui liste chaque catégorie avec le nombre d'idées qui y sont rangées (terminées comprises).
