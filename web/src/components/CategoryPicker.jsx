@@ -19,6 +19,11 @@ export default function CategoryPicker({ categories, value, onChange, autoFocusN
       <div className="chips">
         {categories.map((c) => (
           <button key={c.key} type="button" className="chip" aria-pressed={selected.includes(c.key)} onClick={() => toggle(c.key)}>
+            {selected.includes(c.key) && (
+              <span aria-hidden="true" className="chip-check">
+                ✓
+              </span>
+            )}
             {c.label}
           </button>
         ))}

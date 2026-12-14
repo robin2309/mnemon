@@ -1,7 +1,7 @@
 import { useId, useState } from 'react';
 import ItemRow from './ItemRow.jsx';
 
-export default function Section({ category, categories, items, searching, onToggle, onEdit, onAddCategory, onDelete }) {
+export default function Section({ category, categories, items, onToggle, onEditStart }) {
   const headingId = useId();
   const [showDone, setShowDone] = useState(false);
   const open = items.filter((i) => !i.done);
@@ -14,9 +14,7 @@ export default function Section({ category, categories, items, searching, onTogg
       section={category.key}
       categories={categories}
       onToggle={onToggle}
-      onEdit={onEdit}
-      onAddCategory={onAddCategory}
-      onDelete={onDelete}
+      onEditStart={onEditStart}
     />
   );
 
@@ -30,7 +28,7 @@ export default function Section({ category, categories, items, searching, onTogg
       </h2>
 
       {items.length === 0 ? (
-        <p className="empty">{searching ? 'Aucun résultat' : 'Rien pour l’instant'}</p>
+        <p className="empty">Rien pour l’instant</p>
       ) : (
         <>
           {open.length > 0 && <ul className="items">{open.map(row)}</ul>}

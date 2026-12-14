@@ -1,5 +1,6 @@
 import { useId, useState } from 'react';
 import { supabase } from '../supabase.js';
+import Logo from './Logo.jsx';
 
 export default function Login() {
   const ids = useId();
@@ -33,7 +34,10 @@ export default function Login() {
 
   return (
     <main className="login card">
-      <h1>Mnémon</h1>
+      <h1 className="brand">
+        <Logo size={32} />
+        Mnémon
+      </h1>
       {error && (
         <p className="form-error" role="alert">
           {error}

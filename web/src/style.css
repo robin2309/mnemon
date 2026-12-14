@@ -86,9 +86,21 @@ select {
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
+.app-header {
+  min-height: calc(var(--tap) + 16px);
+}
 .app-header h1 {
   margin: 0;
   font-size: 1.25rem;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo {
+  flex: none;
+  border-radius: 22%;
 }
 /* --- Login ------------------------------------------------------------------ */
 
@@ -99,7 +111,7 @@ select {
   padding: 24px;
 }
 .login h1 {
-  margin: 0 0 16px;
+  margin: 0 0 20px;
   font-size: 1.5rem;
 }
 .login form {
@@ -120,7 +132,8 @@ select {
 .container {
   max-width: 720px;
   margin: 0 auto;
-  padding: 16px max(16px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom))
+  /* Bottom room for the floating add button. */
+  padding: 16px max(16px, env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom))
     max(16px, env(safe-area-inset-left));
 }
 
@@ -192,6 +205,7 @@ select {
 }
 .field input,
 .field select,
+.login input,
 .search {
   width: 100%;
   min-height: var(--tap);
@@ -300,7 +314,9 @@ body:has(.modal[open]) {
 
 .list-footer {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 8px;
   margin-top: 28px;
 }
 .category-manager {
@@ -365,6 +381,21 @@ body:has(.modal[open]) {
     justify-self: stretch;
   }
 }
+/* Edit form: Supprimer on the left, Annuler / Enregistrer on the right. */
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.form-actions .btn-primary {
+  min-width: 120px;
+}
+.btn-ghost.form-actions-delete {
+  margin-right: auto;
+  padding: 0 10px;
+  color: var(--danger);
+}
 
 /* --- Category picker (add and edit forms) ---------------------------------- */
 
@@ -382,6 +413,10 @@ body:has(.modal[open]) {
 }
 .chip-new {
   border-style: dashed;
+}
+.chip-check {
+  margin-right: 6px;
+  font-weight: 700;
 }
 
 /* --- Filters --------------------------------------------------------------- */
@@ -409,6 +444,29 @@ body:has(.modal[open]) {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-text);
+}
+/* Filters on phones: a single row that scrolls sideways, edge to edge. */
+.chips-scroll {
+  position: relative; /* offsetLeft of the chips is relative to the row (Filters.jsx) */
+}
+@media (max-width: 480px) {
+  .chips-scroll {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin: 0 -16px;
+    padding: 0 16px;
+    scroll-padding: 0 16px;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .chips-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .chips-scroll .chip {
+    flex: none;
+    scroll-snap-align: start;
+  }
 }
 
 /* --- Sections & items ------------------------------------------------------ */
@@ -438,6 +496,10 @@ body:has(.modal[open]) {
   color: var(--faint);
   font-size: 0.9rem;
 }
+.empty-search {
+  margin-top: 16px;
+  overflow-wrap: anywhere;
+}
 
 .items {
   list-style: none;
@@ -457,12 +519,14 @@ body:has(.modal[open]) {
 
 .item-view {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 4px;
-  padding: 2px 4px 2px 0;
+  padding: 0;
 }
 .check {
   display: flex;
+  align-self: flex-start;
+  margin-top: 1px;
   align-items: center;
   justify-content: center;
   flex: none;
@@ -494,38 +558,49 @@ a.item-title {
 a.item-title:hover {
   text-decoration-color: currentColor;
 }
-.domain,
-.date {
-  margin-left: 8px;
+/* Second line under the title: domain · date, then the other categories. */
+.item-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: 2px;
   color: var(--muted);
   font-size: 0.8rem;
+}
+.domain,
+.date {
   white-space: nowrap;
 }
 .domain + .date::before {
-  content: '· ';
+  content: '·';
+  margin-right: 8px; /* same as the flex gap before it */
 }
 .tags {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin-left: 8px;
-  vertical-align: middle;
 }
 .tag {
   padding: 0 8px;
+  border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--surface-2);
+  color: var(--muted);
   font-size: 0.75rem;
   white-space: nowrap;
 }
-.item-actions {
-  display: flex;
+.btn-icon {
   flex: none;
+  width: var(--tap);
+  padding: 0;
+}
+.item .btn-icon {
+  align-self: flex-start;
+  margin: 1px 2px 0 0;
 }
 .is-done .item-title,
-.is-done .domain,
-.is-done .date {
+.is-done .item-meta {
   color: var(--faint);
   text-decoration: line-through;
 }
@@ -535,31 +610,6 @@ a.item-title:hover {
   margin-top: 4px;
 }
 
-/* On narrow screens, keep actions reachable but compact. */
-@media (max-width: 480px) {
-  .item-view {
-    flex-wrap: wrap;
-  }
-  .item-main {
-    flex-basis: calc(100% - var(--tap) - 8px);
-  }
-  .item-actions {
-    width: 100%;
-    justify-content: flex-end;
-    margin-top: -8px;
-  }
-}
-
-.edit-form {
-  display: grid;
-  gap: 10px;
-  padding: 12px;
-}
-.edit-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
 
 .load-error {
   display: flex;
@@ -574,6 +624,43 @@ a.item-title:hover {
 }
 .load-error p {
   margin: 0;
+}
+.load-error-detail {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+/* --- Floating add button (shown once the top one is scrolled away) -------- */
+
+.fab {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fab {
+    animation: fab-in 160ms ease-out;
+  }
+}
+@keyframes fab-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
 }
 
 /* --- Toast ----------------------------------------------------------------- */
@@ -601,6 +688,20 @@ a.item-title:hover {
   pointer-events: auto;
   overflow-wrap: anywhere;
 }
+.toast-message {
+  flex: 1;
+}
 .toast .btn-ghost {
   color: inherit;
+}
+.toast .toast-action {
+  flex: none;
+  border-color: currentColor;
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+}
+/* Keep the toast clear of the floating add button. */
+.fab ~ .toast-region {
+  bottom: calc(16px + 56px + 12px + env(safe-area-inset-bottom));
 }
